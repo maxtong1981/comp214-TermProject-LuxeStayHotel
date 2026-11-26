@@ -2,8 +2,9 @@
 
 **Table:** `hms_seasonal_pricing`  
 **Recorded owner:** Nevan  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 16.  
-**Status:** Draft implementation pending owner review; the PDF supplies fields but no CREATE TABLE statement for this table.
+**Source:** `小组作业-20261126.pdf`, PDF pages 16-17.
+
+**Status:** Owner-approved DDL matches the complete CREATE TABLE statement in the group PDF.
 
 ## Purpose
 
@@ -11,7 +12,7 @@ Dynamic pricing, seasonal adjustments, and hotel revenue optimization.
 
 ## Source and implementation
 
-Field names, purposes, and status examples come from the PDF. Data types, lengths, nullability, defaults, key implementation, and constraints are proposed choices, not source SQL or verified group decisions.
+The existing DDL matches the PDF apart from whitespace introduced by page and line wrapping.
 
 [Table SQL](../scripts/06_seasonal_pricing.sql)
 
@@ -31,7 +32,7 @@ Field names, purposes, and status examples come from the PDF. Data types, length
 | `minimum_stay_requirement` | `NUMBER(5)` | NOT NULL CHECK (minimum_stay_requirement > 0) | Minimum number of nights required for a pricing offer. |
 | `pricing_priority` | `NUMBER(5)` | NOT NULL | Priority used when multiple pricing rules apply. |
 
-For the seven newly drafted tables, all implementation choices in the type and constraint columns require group review.
+The types and constraints above describe the supplied DDL.
 
 ## Relationships
 
@@ -45,9 +46,9 @@ No foreign key is declared in this CREATE TABLE statement.
 
 ## Handoff checklist
 
-- [ ] Owner confirms the maintained source version and proposed choices, where applicable.
+- [x] Owner-approved DDL matches the complete statement in the snapshot.
 - [ ] Column list, constraints, and diagram are consistent.
 - [ ] CREATE execution, applicable sample-data counts, and constraint tests are captured.
 - [ ] Actual results and executing member are linked in the evidence index.
 
-No Oracle execution or successful test result is claimed by this file.
+The [evidence index](../../docs/evidence/README.md) records the snapshot's CREATE output. Sample-data and constraint tests still need evidence.

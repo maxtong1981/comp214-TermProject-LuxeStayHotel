@@ -2,8 +2,9 @@
 
 **Table:** `hms_rooms`  
 **Recorded owner:** Malachi  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 1-5; SQL version on page 11.  
-**Status:** Existing DDL extracted from the HMS-prefixed version in the group PDF; not executed in this task.
+**Source:** `小组作业-20261126.pdf`, PDF pages 1-2; HMS DDL on page 11.
+
+**Status:** HMS-prefixed DDL with an internal column for allocation concurrency.
 
 ## Purpose
 
@@ -11,7 +12,7 @@ Room inventory, availability, maintenance, and readiness management.
 
 ## Source and implementation
 
-The linked CREATE TABLE statement is extracted without changing its SQL text. Only the file header is new.
+The linked CREATE TABLE statement uses the PDF's room fields and adds `allocation_revision` for the allocation trigger.
 
 [Table SQL](../scripts/01_rooms.sql)
 
@@ -29,8 +30,9 @@ The linked CREATE TABLE statement is extracted without changing its SQL text. On
 | `room_readiness` | `VARCHAR2(30)` | NOT NULL CHECK (room_readiness IN ('Ready', 'Awaiting Cleaning', 'Awaiting Inspection')) | Ready, Awaiting Cleaning, or Awaiting Inspection. |
 | `last_maintenance_date` | `DATE` | Nullable; no explicit default or other column constraint. | Date of the most recent maintenance activity. |
 | `maintenance_notes` | `VARCHAR2(4000)` | Nullable; no explicit default or other column constraint. | Details about maintenance issues or repairs. |
+| `allocation_revision` | `NUMBER` | DEFAULT 0 NOT NULL | Internal counter used to serialize allocation checks for this room. |
 
-Types and implemented constraints above describe the extracted SQL version.
+Create the [maintained triggers](../scripts/16_triggers.sql) after their tables. The room audit trigger tracks inserts, business-column updates and deletes. Internal revision-only updates produce no audit entry.
 
 ## Relationships
 
@@ -52,4 +54,4 @@ No foreign key is declared in this CREATE TABLE statement.
 - [ ] CREATE execution, applicable sample-data counts, and constraint tests are captured.
 - [ ] Actual results and executing member are linked in the evidence index.
 
-No Oracle execution or successful test result is claimed by this file.
+The [evidence index](../../docs/evidence/README.md) records CREATE output for the snapshot version. The current definition and both maintained triggers still need Oracle verification.

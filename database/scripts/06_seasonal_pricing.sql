@@ -3,10 +3,10 @@ Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 06_seasonal_pricing.sql
 Table: hms_seasonal_pricing
-Source: COMP214_Term_Project_prof.Sarajlic-goup.pdf, PDF pages 16
+Source: 小组作业-20261126.pdf, PDF pages 16-17
 Recorded table owner: Nevan
-Status: Owner has approved the implementation; the PDF supplies fields but no CREATE TABLE statement for this table.
-Provenance: Field names, purposes, and status examples come from the PDF. Data types, lengths, nullability, defaults, key implementation, and constraints are proposed choices, not source SQL or verified group decisions.
+Status: Owner-approved DDL matches the complete CREATE TABLE statement in the group PDF.
+Provenance: The existing DDL matches the PDF apart from whitespace introduced by page and line wrapping.
 Prerequisites: None outside this table
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */

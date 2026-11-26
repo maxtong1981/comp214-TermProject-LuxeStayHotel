@@ -3,8 +3,8 @@ Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 04_room_allocations.sql
 Table: hms_room_allocations
-Source: COMP214_Term_Project_prof.Sarajlic-goup.pdf, PDF pages 14-15
-Recorded table owner: Max
+Source: 小组作业-20261126.pdf, PDF pages 14-15
+Recorded table owner: Wei (repository assignment)
 Status: Draft implementation; the table owner is to confirm the proposed field choices before submission.
 Provenance: Field names, purposes, and status examples come from the PDF. Data types, lengths, nullability, defaults, key implementation, and constraints are proposed choices awaiting owner confirmation.
 Prerequisites: hms_reservations, hms_rooms

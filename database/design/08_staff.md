@@ -2,7 +2,8 @@
 
 **Table:** `hms_staff`  
 **Recorded owner:** Jazeel  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 17.  
+**Source:** `小组作业-20261126.pdf`, PDF page 19.
+
 **Status:** Draft implementation pending owner review; the PDF supplies fields but no CREATE TABLE statement for this table.
 
 ## Purpose

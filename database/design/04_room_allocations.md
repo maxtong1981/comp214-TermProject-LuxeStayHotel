@@ -1,8 +1,9 @@
 # Room Allocations
 
 **Table:** `hms_room_allocations`  
-**Recorded owner:** Not specified in the group notes  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 14-15.  
+**Recorded owner:** Wei (repository assignment)
+**Source:** `小组作业-20261126.pdf`, PDF pages 14-15.
+
 **Status:** AI-drafted implementation for group review; the PDF supplies fields but no CREATE TABLE statement for this table.
 
 ## Purpose
@@ -41,13 +42,15 @@ Proposed table-level constraint: `chk_hms_alloc_dates` requires `allocation_end_
 
 ## Review notes
 
-- Date order is checked; cross-row overlap prevention is not implemented by this table DDL.
+- The table constraint checks date order. The allocation trigger checks overlap after the whole statement, including statements that affect several rows.
 - Required reference/date/status fields and optional reassignment details are proposed choices.
 
 ## Decided changes
 
+- The snapshot and its ER diagram still list `allocation_validation_status`. The field list above reflects the maintained script.
 - **D6 — applied to the script.** `allocation_validation_status` was dropped: it duplicated `allocation_status` and its value list was never defined. No column now records whether an availability check ran; the trigger in D4 is the only mechanism.
-- **D4 — pending.** Cross-row overlap for the same room is to be blocked by a business-rule trigger, since no constraint can compare rows. Until it exists, double booking is only prevented by the application.
+- **D4 — implemented; Oracle verification pending.** [The overlap trigger](../scripts/16_triggers.sql) blocks intersecting stays for the same room. `Cancelled` rows do not reserve a room. `Active` and `Completed` rows count, and an allocation may start exactly when another ends. After checking for conflicts, the trigger updates the room revision only if it still matches the value read before the check. A stale concurrent attempt is rejected.
+- Before installing the trigger over existing data, resolve any existing overlaps. Creating the trigger does not validate rows written earlier.
 
 ## Handoff checklist
 

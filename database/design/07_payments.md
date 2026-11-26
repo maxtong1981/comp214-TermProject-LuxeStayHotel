@@ -2,8 +2,9 @@
 
 **Table:** `hms_payments`  
 **Recorded owner:** Nevan  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 16-17.  
-**Status:** Draft implementation pending owner review; the PDF supplies fields but no CREATE TABLE statement for this table.
+**Source:** `小组作业-20261126.pdf`, PDF pages 17-18.
+
+**Status:** Owner-approved DDL matches the complete CREATE TABLE statement in the group PDF.
 
 ## Purpose
 
@@ -11,7 +12,7 @@ Automated billing, payment tracking, refunds, and financial reconciliation.
 
 ## Source and implementation
 
-Field names, purposes, and status examples come from the PDF. Data types, lengths, nullability, defaults, key implementation, and constraints are proposed choices, not source SQL or verified group decisions.
+The existing DDL matches the PDF apart from whitespace introduced by page and line wrapping.
 
 [Table SQL](../scripts/07_payments.sql)
 
@@ -32,7 +33,7 @@ Field names, purposes, and status examples come from the PDF. Data types, length
 | `payment_verification_status` | `VARCHAR2(50)` | NOT NULL | Indicates whether payment has been verified. |
 | `refund_reason` | `VARCHAR2(4000)` | Nullable; no explicit default or other column constraint. | Reason for refund, if applicable. |
 
-For the seven newly drafted tables, all implementation choices in the type and constraint columns require group review.
+The types and constraints above describe the supplied DDL.
 
 ## Relationships
 
@@ -40,14 +41,15 @@ For the seven newly drafted tables, all implementation choices in the type and c
 
 ## Review notes
 
-- The draft treats payment_amount and refund_amount as non-negative values; the group must confirm the refund accounting convention.
+- Page 18 starts with an incomplete alternative that checks payment method, defaults the refund to zero, and makes the transaction reference unique. The complete statement below it matches the owner-approved script and the screenshot on page 34.
+- The group still needs to confirm the refund accounting convention.
 - outstanding_balance is stored as described in the source; maintaining its consistency is not implemented here.
 
 ## Handoff checklist
 
-- [ ] Owner confirms the maintained source version and proposed choices, where applicable.
+- [x] Owner-approved DDL matches the complete statement in the snapshot.
 - [ ] Column list, constraints, and diagram are consistent.
 - [ ] CREATE execution, applicable sample-data counts, and constraint tests are captured.
 - [ ] Actual results and executing member are linked in the evidence index.
 
-No Oracle execution or successful test result is claimed by this file.
+The [evidence index](../../docs/evidence/README.md) records the snapshot's CREATE output. Sample-data and constraint tests still need evidence.

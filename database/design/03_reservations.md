@@ -2,8 +2,9 @@
 
 **Table:** `hms_reservations`  
 **Recorded owner:** Malachi  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 10-14; SQL version on page 12.  
-**Status:** Existing DDL extracted from the HMS-prefixed version in the group PDF; not executed in this task.
+**Source:** `小组作业-20261126.pdf`, PDF page 10; HMS DDL on page 12.
+
+**Status:** Existing DDL matches the HMS-prefixed statement in the group PDF.
 
 ## Purpose
 
@@ -52,4 +53,4 @@ Table-level constraint: `chk_hms_res_dates` requires `check_out_date > check_in_
 - [ ] CREATE execution, applicable sample-data counts, and constraint tests are captured.
 - [ ] Actual results and executing member are linked in the evidence index.
 
-No Oracle execution or successful test result is claimed by this file.
+The [evidence index](../../docs/evidence/README.md) records the snapshot's CREATE output. Sample-data and constraint tests still need evidence.

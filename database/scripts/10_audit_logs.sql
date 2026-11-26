@@ -3,7 +3,7 @@ Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 10_audit_logs.sql
 Table: hms_audit_logs
-Source: COMP214_Term_Project_prof.Sarajlic-goup.pdf, PDF pages 18-19
+Source: 小组作业-20261126.pdf, PDF pages 20-21
 Recorded table owner: Jazeel
 Status: Draft implementation pending owner review; the PDF supplies fields but no CREATE TABLE statement for this table.
 Provenance: Field names, purposes, and status examples come from the PDF. Data types, lengths, nullability, defaults, key implementation, and constraints are proposed choices, not source SQL or verified group decisions.

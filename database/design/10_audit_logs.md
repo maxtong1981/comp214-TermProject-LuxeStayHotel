@@ -2,7 +2,8 @@
 
 **Table:** `hms_audit_logs`  
 **Recorded owner:** Jazeel  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 18-19.  
+**Source:** `小组作业-20261126.pdf`, PDF pages 20-21.
+
 **Status:** Draft implementation pending owner review; the PDF supplies fields but no CREATE TABLE statement for this table.
 
 ## Purpose
@@ -45,8 +46,8 @@ For the seven newly drafted tables, all implementation choices in the type and c
 ## Review notes
 
 - staff_reference is nullable for system operations; staff snapshot text is retained separately.
-- The supplied audit trigger writes to hms_room_status_log, not this table. Trigger integration remains unresolved and no trigger is rewritten here.
-- This table alone does not meet the trigger-written audit requirement until a compatible trigger is supplied.
+- The [maintained audit trigger](../scripts/16_triggers.sql) writes one row per room insert, update of a business column, or delete. It records the room ID, operation, session user, and applicable old/new snapshots of room number, operational status and readiness. The timestamp uses the table default.
+- The audit row is part of the room transaction and rolls back with it. Oracle verification is pending.
 
 ## Handoff checklist
 

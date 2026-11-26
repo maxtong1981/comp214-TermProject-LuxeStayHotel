@@ -3,10 +3,10 @@ Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 01_rooms.sql
 Table: hms_rooms
-Source: COMP214_Term_Project_prof.Sarajlic-goup.pdf, PDF pages 1-5; SQL version on page 11
+Source: 小组作业-20261126.pdf, PDF page 11
 Recorded table owner: Malachi
-Status: Existing DDL extracted from the HMS-prefixed version in the group PDF; not executed in this task.
-Provenance: The linked CREATE TABLE statement is extracted without changing its SQL text. Only the file header is new.
+Status: HMS-prefixed DDL with an internal column for allocation concurrency.
+Provenance: Room fields come from the group PDF. allocation_revision supports the allocation trigger.
 Prerequisites: None outside this table
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
@@ -23,5 +23,6 @@ CREATE TABLE hms_rooms (
     room_readiness        VARCHAR2(30) NOT NULL CHECK (room_readiness IN ('Ready', 'Awaiting 
 Cleaning', 'Awaiting Inspection')), 
     last_maintenance_date DATE, 
-    maintenance_notes     VARCHAR2(4000) 
+    maintenance_notes     VARCHAR2(4000),
+    allocation_revision  NUMBER DEFAULT 0 NOT NULL
 );

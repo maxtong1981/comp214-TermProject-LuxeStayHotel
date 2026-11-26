@@ -3,7 +3,7 @@ Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 02_guests.sql
 Table: hms_guests
-Source: COMP214_Term_Project_prof.Sarajlic-goup.pdf, PDF pages 5-10; SQL version on pages 11-12
+Source: 小组作业-20261126.pdf, PDF pages 11-12
 Recorded table owner: Malachi
 Status: Existing DDL extracted from the HMS-prefixed version in the group PDF; not executed in this task.
 Provenance: The linked CREATE TABLE statement is extracted without changing its SQL text. Only the file header is new.

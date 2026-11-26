@@ -1,6 +1,11 @@
 # LuxeStay — COMP214 Term Project
 
 This repository contains the database design, SQL scripts, website source code, and supporting documents for our four-person group project.
+
+LuxeStay is a hotel reservation and workforce management system covering room inventory, seasonal pricing, guest loyalty, reservations, employee management, attendance and POS billing.
+
+**Group-document snapshot:** `小组作业-20261126.pdf` (2026-11-26). See the [ER diagram](database/design/er-diagram.md) and [execution evidence index](docs/evidence/README.md).
+
 ## Deliverables
 
 | # | Deliverable | Filename pattern | Status |
@@ -12,15 +17,16 @@ This repository contains the database design, SQL scripts, website source code, 
 
 ## Table Inventory — Design, Script, Demo, Owner
 
-Status of the ten numbered tables currently in this repository. "Not created" means the artefact does not exist in the repo yet; it is not an assessment of member work done elsewhere.
+The repository has 11 table scripts, including the new room type reference table. Select at most 10 tables for the final schema. "Not created" means the artefact is absent from the repository.
 
 | No. | Database table | Design | Create script | Demo script | Owner |
 |---|---|---|---|---|---|
+| 0 | `hms_room_types` | [00_room_types.md](database/design/00_room_types.md) | [00_room_types.sql](database/scripts/00_room_types.sql) | Not created | TBD |
 | 1 | `hms_rooms` | [01_rooms.md](database/design/01_rooms.md) | [01_rooms.sql](database/scripts/01_rooms.sql) | Not created | Malachi |
 | 2 | `hms_guests` | [02_guests.md](database/design/02_guests.md) | [02_guests.sql](database/scripts/02_guests.sql) | Not created | Malachi |
 | 3 | `hms_reservations` | [03_reservations.md](database/design/03_reservations.md) | [03_reservations.sql](database/scripts/03_reservations.sql) | Not created | Malachi |
-| 4 | `hms_room_allocations` | [04_room_allocations.md](database/design/04_room_allocations.md) | [04_room_allocations.sql](database/scripts/04_room_allocations.sql) | Not created | Max |
-| 5 | `hms_hotel_charges` | [05_hotel_charges.md](database/design/05_hotel_charges.md) | [05_hotel_charges.sql](database/scripts/05_hotel_charges.sql) | Not created | Max |
+| 4 | `hms_room_allocations` | [04_room_allocations.md](database/design/04_room_allocations.md) | [04_room_allocations.sql](database/scripts/04_room_allocations.sql) | Not created | Wei |
+| 5 | `hms_hotel_charges` | [05_hotel_charges.md](database/design/05_hotel_charges.md) | [05_hotel_charges.sql](database/scripts/05_hotel_charges.sql) | Not created | Wei |
 | 6 | `hms_seasonal_pricing` | [06_seasonal_pricing.md](database/design/06_seasonal_pricing.md) | [06_seasonal_pricing.sql](database/scripts/06_seasonal_pricing.sql) | Not created | Nevan |
 | 7 | `hms_payments` | [07_payments.md](database/design/07_payments.md) | [07_payments.sql](database/scripts/07_payments.sql) | Not created | Nevan |
 | 8 | `hms_staff` | [08_staff.md](database/design/08_staff.md) | [08_staff.sql](database/scripts/08_staff.sql) | Not created | Jazeel |
@@ -34,16 +40,48 @@ Covers brief sections 4.2-4.7 (10 of the project's 15 marks). Row order follows 
 
 | Task | Detail | Owner | Script | Status |
 |---|---|---|---|---|
-| Sequence | At least one. Must be used to insert sample data **and** used to update table(s). Identity columns do not satisfy this. | Nevan | `11_sequences.sql` | Not started |
-| Index 1 | On a column the application actually searches; the report must name the search this index supports. | TBC | `12_indexes.sql` | Not started |
-| Index 2 | On a different searched column. Both indexes must back a real query and not duplicate each other. | TBC | `12_indexes.sql` | Not started |
-| Trigger 1 | Audit/logging trigger: writes to the audit table when a row is inserted, updated or deleted. | Malachi | `16_triggers.sql` | Source in group PDF; not in repo |
-| Trigger 2 | Business-rule trigger: enforces a rule a constraint cannot express. Must not do the same kind of work as Trigger 1. | Malachi | `16_triggers.sql` | Source in group PDF; not in repo |
-| Procedure 1 | Uses an explicit cursor and processes multiple rows; named exception section; business errors raised with `RAISE_APPLICATION_ERROR`. | Nevan / Jazeel, split TBC | `14_procedures.sql` | Not started |
-| Procedure 2 | Validates input before applying DML; named exception section relevant to the operation. `WHEN OTHERS THEN NULL` scores zero. | Nevan / Jazeel, split TBC | `14_procedures.sql` | Not started |
-| Function 1 | Returns a scalar derived from a query (count, total, average or status); every execution path reaches `RETURN`; has an exception section. | Nevan / Jazeel, split TBC | `13_functions.sql` | Not started |
-| Function 2 | Called from the group's own code (trigger, procedure, view or check-style validation); every path reaches `RETURN`; has an exception section. | Nevan / Jazeel, split TBC | `13_functions.sql` | Not started |
-| Package | Spec and body. Exposes 2 procedures and 2 functions. Spec declares a public variable or constant; body declares a private variable or subprogram that is actually used at run time; use `%TYPE` / `%ROWTYPE`; packaged subprograms need the same exception handling. | TBC | `15_package.sql` | Not started |
+| Sequence | At least one. Must be used to insert sample data **and** used to update table(s). Identity columns do not satisfy this. | Nevan | [`11_sequences.sql`](database/scripts/11_sequences.sql) | Implemented; Oracle verification pending |
+| Index 1 | On a column the application actually searches; the report must name the search this index supports. | TBC | [`12_indexes.sql`](database/scripts/12_indexes.sql) | Implemented; Oracle verification pending |
+| Index 2 | On a different searched column. Both indexes must back a real query and not duplicate each other. | TBC | [`12_indexes.sql`](database/scripts/12_indexes.sql) | Implemented; Oracle verification pending |
+| Trigger 1 | `trg_hms_rooms_audit` logs room inserts, business-column updates and deletes. | Malachi | [`16_triggers.sql`](database/scripts/16_triggers.sql) | Implemented; Oracle verification pending |
+| Trigger 2 | `trg_hms_allocation_no_overlap` blocks overlapping room allocations. | Malachi | [`16_triggers.sql`](database/scripts/16_triggers.sql) | Implemented; Oracle verification pending |
+| Procedure 1 | Uses an explicit cursor and processes multiple rows; named exception section; business errors raised with `RAISE_APPLICATION_ERROR`. | Nevan / Jazeel, split TBC | [`14_procedures.sql`](database/scripts/14_procedures.sql) | Implemented; Oracle verification pending |
+| Procedure 2 | Validates input before applying DML; named exception section relevant to the operation. `WHEN OTHERS THEN NULL` scores zero. | Nevan / Jazeel, split TBC | [`14_procedures.sql`](database/scripts/14_procedures.sql) | Implemented; Oracle verification pending |
+| Function 1 | Returns a scalar derived from a query (count, total, average or status); every execution path reaches `RETURN`; has an exception section. | Nevan / Jazeel, split TBC | [`13_functions.sql`](database/scripts/13_functions.sql) | Implemented; Oracle verification pending |
+| Function 2 | Called from the group's own code (trigger, procedure, view or check-style validation); every path reaches `RETURN`; has an exception section. | Nevan / Jazeel, split TBC | [`13_functions.sql`](database/scripts/13_functions.sql) | Implemented; Oracle verification pending |
+| Package | Spec and body. Exposes 2 procedures and 2 functions. Spec declares a public variable or constant; body declares a private variable or subprogram that is actually used at run time; use `%TYPE` / `%ROWTYPE`; packaged subprograms need the same exception handling. | TBC | [`15_package.sql`](database/scripts/15_package.sql) | Implemented; Oracle verification pending |
+
+## Sample Data and PL/SQL
+
+Run the selected table scripts first, starting with the room type reference table. The fictional sample data assumes a clean schema.
+
+1. [Sequences](database/scripts/11_sequences.sql) and [indexes](database/scripts/12_indexes.sql).
+2. [Core sample data](database/scripts/12a_sample_data.sql) and, if the final schema includes hotel charges, [hotel charges data](database/scripts/12b_hotel_charges_data.sql).
+3. [Functions](database/scripts/13_functions.sql), [procedures](database/scripts/14_procedures.sql), [package](database/scripts/15_package.sql), then [triggers](database/scripts/16_triggers.sql).
+
+The core script inserts 14 payments and 10 rows in each of the other seven business tables. The room type script supplies five reference rows, and the optional charges script supplies 10 charges. Room DML generates audit rows after trigger installation.
+
+| Object | Behavior |
+|---|---|
+| `hms_payment_ref_seq` | Issues `PAY-` references for sample payment inserts and for an update to a completed payment. |
+| `ix_hms_alloc_room_start` | Supports lookups by room in the allocation count and overlap check. |
+| `ix_hms_payment_res_time` | Supports the payment history cursor's reservation filter and timestamp order. |
+| `hms_room_stay_count` | Counts non-cancelled allocations. Room 101 has two. An unknown room raises `ORA-20101`. |
+| `hms_payment_state` | Returns payment status and is called by the reference assignment procedure. An unknown payment raises `ORA-20102`. |
+| `hms_list_res_payments` | Lists payments with an explicit cursor and returns the row count. The reservation for guest `DEMO-CAN-442` has two payments. An unknown reservation raises `ORA-20106`. |
+| `hms_assign_payment_ref` | Assigns a sequence-generated reference to a completed payment with no reference. The final payment for guest `DEMO-CAN-442` is a success case. Pending payments and payments with existing references are rejected. The caller controls commit or rollback. |
+| `hms_operations` | Exposes both procedures and both functions. Its private ID validation uses the public `c_min_id` constant. An invalid ID raises `ORA-20110`. |
+
+The final schema runner, Oracle verification and evidence screenshots remain pending.
+
+## Contributions Recorded in the Group Document
+
+| Member | Work listed on page 36 |
+|---|---|
+| Malachi | Triggers, rooms, guests, reservations and ER diagram |
+| Nevan | Sequences, seasonal pricing and payments (tables and constraints), and possibly procedures and functions |
+| Jazeel | Front end, staff, housekeeping and audit logs (tables and constraints), report, presentation, ER diagram, procedures and functions |
+| Wei | Front end and tables (room allocations and hotel charges in the repository inventory) |
 
 ## Schema Decisions
 
@@ -51,10 +89,10 @@ Agreed by the table owners. Recorded here first, then applied to the SQL in `dat
 
 | ID | Decision | Table | Implementation | Status |
 |---|---|---|---|---|
-| D1 | No additional physical table. The lookup/reference-table requirement is met by classifying an existing table as reference data rather than by adding one. | Whole schema | Report argument; no SQL change | Open risk |
+| D1 | Use a dedicated room type reference table. | `hms_room_types`, `hms_rooms` | Reference table and five seed rows added. Room foreign key and final table count pending. | In progress |
 | D2 | `room_type` is constrained to a fixed value list instead of being free text. The owner of `hms_rooms` supplies the values. | `hms_rooms` | `CHECK (room_type IN (...))` | Pending |
 | D3 | `amount_due` is to be calculated by a business-rule trigger rather than entered by hand. Until that trigger exists, values are entered manually. | `hms_hotel_charges` | New trigger | Pending |
-| D4 | Overlapping allocations for the same room are blocked by a business-rule trigger, since no constraint can compare rows. | `hms_room_allocations` | New trigger | Pending |
+| D4 | Block overlapping non-cancelled allocations for the same room. Allow adjoining stays. | `hms_room_allocations` | `trg_hms_allocation_no_overlap` | Implemented; Oracle verification pending |
 | D5 | `pos_transaction_reference` is UNIQUE: one POS transaction produces one charge. Nullable, so unlinked charges are still allowed. | `hms_hotel_charges` | `CONSTRAINT uq_hms_charge_pos_txn UNIQUE` | Applied |
 | D6 | `allocation_validation_status` is dropped. It duplicated `allocation_status` and carried no value list. | `hms_room_allocations` | Column removed | Applied |
 | D7 | `pos_transaction_reference` stays a soft reference with no foreign key, because no POS table exists in the schema. | `hms_hotel_charges` | Report argument; no SQL change | Decided |
@@ -62,10 +100,11 @@ Agreed by the table owners. Recorded here first, then applied to the SQL in `dat
 
 ### Consequences to plan for
 
-- **D1 is the weakest decision.** The brief's own marking checklist reads "5–10 tables, including a lookup table and an audit/log table", so the report has to argue convincingly which existing table is reference data. Pick that table deliberately; "we are at the table limit" is not an argument the marker is required to accept.
-- **Three triggers, not two.** An audit trigger (already in the group PDF) plus D3 and D4 gives three. That satisfies section 4.4 but means three triggers x three screenshots each (before / firing DML / after) = nine evidence images.
+- **D1:** Decide which existing table to exclude or consolidate before assembling the final schema. Create the room type reference table before its dependent tables.
+- Create the two maintained triggers after their tables. Each submitted trigger requires before, firing DML and after screenshots.
+- On an existing schema created before this change, run `ALTER TABLE hms_rooms ADD (allocation_revision NUMBER DEFAULT 0 NOT NULL);` once before installing the triggers.
 - **D6 breaks cross-references.** Any ER diagram, table description, or demonstration script that mentions `allocation_validation_status` has to be updated in the same pass.
-- **D3 and D6 interact.** Once `allocation_validation_status` is gone, nothing in the schema records whether an availability check ran; the D4 trigger becomes the only mechanism, so its exception message has to carry that meaning.
+- The [allocation trigger](database/scripts/16_triggers.sql) rejects conflicts with `ORA-20001`. The room revision lets it detect a concurrent allocation written after its read snapshot. Retry the transaction on `ORA-20002` or `ORA-08177`.
 
 ## Directory Structure
 

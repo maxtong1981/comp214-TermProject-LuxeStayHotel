@@ -1,8 +1,9 @@
 # Hotel Charges
 
 **Table:** `hms_hotel_charges`  
-**Recorded owner:** Not specified in the group notes  
-**Source:** `COMP214_Term_Project_prof.Sarajlic-goup.pdf`, PDF pages 15-16.  
+**Recorded owner:** Wei (repository assignment)
+**Source:** `小组作业-20261126.pdf`, PDF pages 15-16.
+
 **Status:** AI-drafted implementation for group review; the PDF supplies fields but no CREATE TABLE statement for this table.
 
 ## Purpose
