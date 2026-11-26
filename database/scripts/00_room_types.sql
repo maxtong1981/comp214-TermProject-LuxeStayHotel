@@ -3,7 +3,7 @@ Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 00_room_types.sql
 Table: hms_room_types
-Status: Reference table pending integration into the final schema.
+Status: Referenced by hms_rooms and hms_seasonal_pricing.
 Prerequisites: None
 Scope: Table definition and reference data.
 */

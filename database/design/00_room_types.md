@@ -2,7 +2,7 @@
 
 **Table** `hms_room_types`  
 **Purpose** Provide the controlled list of room categories used in the hotel system.  
-**Status** Table and seed data drafted. Foreign keys and Oracle verification are pending.
+**Status** Table, seed data and foreign keys are defined in SQL. Oracle verification is pending.
 
 [Table and reference data SQL](../scripts/00_room_types.sql)
 
@@ -13,4 +13,4 @@
 
 The script seeds five reference values with stable IDs: Single (1), Double (2), Twin (3), Deluxe (4), and Suite (5).
 
-When integrating the reference table, create it before `hms_rooms` and point the room type foreign key at `hms_room_types.room_type_id`. If seasonal pricing remains in scope, its room type can use the same reference. The final schema must contain at most 10 tables.
+Create this table and load its seed values before the dependent tables. `hms_rooms.room_type` and `hms_seasonal_pricing.room_type_reference` both reference the unique `room_type_name` column.

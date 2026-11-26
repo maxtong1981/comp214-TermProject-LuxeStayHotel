@@ -72,7 +72,19 @@ The core script inserts 14 payments and 10 rows in each of the other seven busin
 | `hms_assign_payment_ref` | Assigns a sequence-generated reference to a completed payment with no reference. The final payment for guest `DEMO-CAN-442` is a success case. Pending payments and payments with existing references are rejected. The caller controls commit or rollback. |
 | `hms_operations` | Exposes both procedures and both functions. Its private ID validation uses the public `c_min_id` constant. An invalid ID raises `ORA-20110`. |
 
-The final schema runner, Oracle verification and evidence screenshots remain pending.
+[run_core_schema.sql](database/scripts/run_core_schema.sql) rebuilds the core schema. Each run drops the ten core tables and resets the payment reference sequence before creating objects and loading sample data. Run it only against the test schema whose core data you intend to reset. The runner stops before cleanup when it finds a foreign key from an out-of-scope table, such as the optional hotel charges table. Oracle verification, evidence screenshots and the final submission files remain pending.
+
+### Updating an earlier trial schema
+
+If `hms_room_types` and its five seed rows already exist, run these statements once to install the foreign keys without rebuilding the tables. Oracle validates existing room types when each constraint is added. Resolve any unrecognized room type before retrying a failed statement.
+
+```sql
+ALTER TABLE hms_rooms ADD CONSTRAINT fk_hms_rooms_room_type
+    FOREIGN KEY (room_type) REFERENCES hms_room_types (room_type_name);
+
+ALTER TABLE hms_seasonal_pricing ADD CONSTRAINT fk_hms_pricing_room_type
+    FOREIGN KEY (room_type_reference) REFERENCES hms_room_types (room_type_name);
+```
 
 ## Contributions Recorded in the Group Document
 
@@ -89,8 +101,8 @@ Agreed by the table owners. Recorded here first, then applied to the SQL in `dat
 
 | ID | Decision | Table | Implementation | Status |
 |---|---|---|---|---|
-| D1 | Use a dedicated room type reference table. | `hms_room_types`, `hms_rooms` | Reference table and five seed rows added. Room foreign key and final table count pending. | In progress |
-| D2 | `room_type` is constrained to a fixed value list instead of being free text. The owner of `hms_rooms` supplies the values. | `hms_rooms` | `CHECK (room_type IN (...))` | Pending |
+| D1 | Use a dedicated room type reference table. | `hms_room_types` | Reference table and five seed rows. | Applied |
+| D2 | Use the shared room type list for rooms and seasonal prices. | `hms_rooms`, `hms_seasonal_pricing` | Both room type columns reference the unique `hms_room_types.room_type_name`. | Applied |
 | D3 | `amount_due` is to be calculated by a business-rule trigger rather than entered by hand. Until that trigger exists, values are entered manually. | `hms_hotel_charges` | New trigger | Pending |
 | D4 | Block overlapping non-cancelled allocations for the same room. Allow adjoining stays. | `hms_room_allocations` | `trg_hms_allocation_no_overlap` | Implemented; Oracle verification pending |
 | D5 | `pos_transaction_reference` is UNIQUE: one POS transaction produces one charge. Nullable, so unlinked charges are still allowed. | `hms_hotel_charges` | `CONSTRAINT uq_hms_charge_pos_txn UNIQUE` | Applied |
@@ -100,7 +112,7 @@ Agreed by the table owners. Recorded here first, then applied to the SQL in `dat
 
 ### Consequences to plan for
 
-- **D1:** Decide which existing table to exclude or consolidate before assembling the final schema. Create the room type reference table before its dependent tables.
+- The core runner creates and loads `hms_room_types` before its dependent tables. It runs 10 tables by skipping hotel charges.
 - Create the two maintained triggers after their tables. Each submitted trigger requires before, firing DML and after screenshots.
 - On an existing schema created before this change, run `ALTER TABLE hms_rooms ADD (allocation_revision NUMBER DEFAULT 0 NOT NULL);` once before installing the triggers.
 - **D6 breaks cross-references.** Any ER diagram, table description, or demonstration script that mentions `allocation_validation_status` has to be updated in the same pass.

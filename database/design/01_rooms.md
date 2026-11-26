@@ -4,7 +4,7 @@
 **Recorded owner:** Malachi  
 **Source:** `小组作业-20261126.pdf`, PDF pages 1-2; HMS DDL on page 11.
 
-**Status:** HMS-prefixed DDL with an internal column for allocation concurrency.
+**Status:** HMS-prefixed DDL with a room-type foreign key and an internal allocation revision.
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Room inventory, availability, maintenance, and readiness management.
 
 ## Source and implementation
 
-The linked CREATE TABLE statement uses the PDF's room fields and adds `allocation_revision` for the allocation trigger.
+The linked CREATE TABLE statement adds the room-type foreign key and `allocation_revision` to the PDF's room fields.
 
 [Table SQL](../scripts/01_rooms.sql)
 
@@ -22,7 +22,7 @@ The linked CREATE TABLE statement uses the PDF's room fields and adds `allocatio
 |---|---|---|---|
 | `room_id` | `NUMBER` | GENERATED ALWAYS AS IDENTITY PRIMARY KEY | Unique identifier for each room. |
 | `room_number` | `VARCHAR2(20)` | NOT NULL UNIQUE | Physical room number, such as 101 or 205. |
-| `room_type` | `VARCHAR2(50)` | NOT NULL | Single, Double, Suite, Deluxe, etc. |
+| `room_type` | `VARCHAR2(50)` | NOT NULL, FK to `hms_room_types.room_type_name` | Room category from the reference table. |
 | `baseline_daily_rate` | `NUMBER(10,2)` | NOT NULL CHECK (baseline_daily_rate >= 0) | Standard nightly rate before seasonal pricing or discounts. |
 | `operational_status` | `VARCHAR2(30)` | NOT NULL CHECK (operational_status IN ('Clean', 'Occupied', 'Maintenance', 'Unavailable')) | Clean, Occupied, Maintenance, or Unavailable. |
 | `room_capacity` | `NUMBER` | NOT NULL CHECK (room_capacity > 0) | Maximum number of guests allowed. |
@@ -36,16 +36,12 @@ Create the [maintained triggers](../scripts/16_triggers.sql) after their tables.
 
 ## Relationships
 
-No foreign key is declared in this CREATE TABLE statement.
+`fk_hms_rooms_room_type` links `room_type` to the unique `room_type_name` in [Room Types](00_room_types.md).
 
 ## Review notes
 
 - Uses the HMS-prefixed SQL version on page 11; earlier unprefixed versions remain in the PDF.
-- Room type is text in the supplied DDL and is not a unique reference key.
-
-## Decided changes (not yet applied to the SQL)
-
-- **D2:** `room_type` is to be constrained to a fixed value list instead of free text, so that room types cannot drift apart between rows. The owner of this table supplies the values. Until the script is edited, the field table above still describes the current free-text definition.
+- **D2:** The foreign key enforces the shared room type list from `hms_room_types`.
 
 ## Handoff checklist
 
