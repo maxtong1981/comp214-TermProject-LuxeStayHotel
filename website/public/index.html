@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>LuxeStay</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="monogram" aria-hidden="true">L</span>LuxeStay</a>
+      <nav aria-label="Hotel desk">
+        <a id="bookings-link" href="/">Reservations</a>
+        <a id="operations-link" href="/operations">Room operations</a>
+        <a id="staff-link" href="/staff">Staff directory</a>
+      </nav>
+      <span id="connection" class="connection" role="status">Connecting to Oracle</span>
+    </div>
+  </header>
+  <main>
+    <header class="page-header">
+      <div>
+        <h1 id="title"></h1>
+        <p id="description"></p>
+      </div>
+      <button class="secondary" id="reload" type="button">Refresh data</button>
+    </header>
+    <div id="page-status" role="status"></div>
+    <div id="content"></div>
+  </main>
+  <dialog id="record-dialog" aria-labelledby="record-dialog-title"></dialog>
+</body>
+</html>

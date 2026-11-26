@@ -1,39 +1,26 @@
-# Website Work Guide
+# LuxeStay Oracle Demo
 
-The group notes list front-end work for Jazeel and Wei. Confirm the primary owner, division of work, framework, and connection approach before implementation.
+The Express server serves three local pages. **Reservations** shows guest stays, room assignments, seasonal room rates and payments. **Room operations** shows room inventory, housekeeping, and audit records. **Staff directory** manages employee records.
 
-## Planning decisions
+## Run on Windows
 
-| Item | Agreed value |
-|---|---|
-| Primary owner and reviewer | TBD |
-| Responsibilities shared by Jazeel and Wei | TBD |
-| Language and framework | TBD |
-| Runtime and required tools | TBD |
-| Oracle connection approach | TBD |
-| Wireframe location | TBD |
-| Installation instructions | TBD after technology selection |
-| Local configuration requirements | TBD; provide examples without credentials |
-| Start command or launch steps | TBD after implementation |
+Use Node.js 22 or later. From this directory in PowerShell, install dependencies and copy the configuration template if you do not already have a local configuration.
 
-## Implementation acceptance checklist
+```powershell
+npm.cmd ci
+Copy-Item .env.example .env
+```
 
-- [ ] Members agree on interface scope and produce the wireframe.
-- [ ] The wireframe, interface, and final schema correspond.
-- [ ] The website connects to the agreed Oracle environment.
-- [ ] Application operations call the group's PL/SQL procedures, functions, or package members.
-- [ ] The interface does not rely solely on direct table SELECT/INSERT operations for the assessed requirement.
-- [ ] Another member can follow the documented installation and launch steps.
-- [ ] Screenshots cover every interface screen and at least one result returned from a procedure or function.
-- [ ] Evidence is indexed in [docs/evidence](../docs/evidence/README.md).
-- [ ] Source and setup instructions are ready for the final front-end archive.
+Set `ORACLE_USER`, `ORACLE_PASSWORD` and `ORACLE_CONNECT_STRING` in `.env`. The connection string uses `host:port/service_name`. Keep `.env` local and use an Oracle schema already provisioned with the ten core tables and valid `HMS_OPERATIONS` and room audit trigger.
 
-## Database call agreement
+```powershell
+npm.cmd start
+```
 
-Members fill in actual calls once programming-unit contracts are agreed. Record input/output formats and how errors are presented to the user.
+Open <http://127.0.0.1:3100>. Change `PORT` in `.env` if needed.
 
-| Website operation | PL/SQL unit called | Inputs | Returned value or output | Error behavior | Owner |
-|---|---|---|---|---|---|
-| TBD | TBD | TBD | TBD | TBD | TBD |
+## Demonstration
 
-The brief describes both assessed interface marks and a front-end bonus. Confirm the exact marking treatment with the instructor; the group already includes a website in its intended work.
+1. From **Reservations**, click **New reservation**, choose an existing guest and stay dates, and search for a room. Quotes use the room's base nightly rate. Saving creates the reservation and its room allocation in one transaction. Oracle rejects overlapping room allocations. Choose a reservation with payments to demonstrate the payment package. In the core seed data, search for Amelia Chen. The payment section shows the count returned by `hms_operations.list_res_payments`. Select a payment to check its database status. **Assign reference** saves a reference to Oracle when the payment is completed and has no reference yet.
+2. Open **Room operations** and pick a room. **Count stays** shows the allocation count returned by `hms_operations.room_stay_count`. **Save room status** commits the new operating status and the audit row written by the database trigger. The room inventory and audit log update after Oracle confirms the save. Under **Housekeeping & attendance**, add a task, assign or reassign an active employee, and move it from Pending to In Progress to Completed. Oracle records completion in Toronto local time. On completion, record the inspection as Pending, Passed, or Failed.
+3. Open **Staff directory** to add, edit, or delete employees. Oracle blocks deletion while a record references the employee. Set their employment status to **Inactive** to retain their history.
