@@ -101,7 +101,7 @@ export async function deleteStaff(connection, id) {
     return { id };
   } catch (error) {
     if (error.errorNum === 2292) {
-      throw Object.assign(new Error('This employee is referenced by other records, such as supervisor assignments, housekeeping tasks, or audit logs. You can mark the employee Inactive instead.'), { status: 409 });
+      throw Object.assign(new Error('This employee is referenced by other records, such as supervisor assignments or audit logs. You can mark the employee Inactive instead.'), { status: 409 });
     }
     throw error;
   }

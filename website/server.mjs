@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { select, bookings, reservation, operations, checkout, countStays, saveRoomStatus } from './hotel.mjs';
 
 import { availableRooms, createReservation } from './reservations.mjs';
-import { createTask, updateTask } from './housekeeping.mjs';
 import { listStaff, createStaff, updateStaff, deleteStaff } from './staff.mjs';
 
 const app = express();
@@ -77,8 +76,6 @@ api('get', '/rooms/availability', (connection, req) => availableRooms(connection
 api('post', '/reservations', (connection, req) => createReservation(connection, req.body), 201);
 api('get', '/reservations/:id', (connection, req) => reservation(connection, positiveId(req.params.id)));
 api('get', '/operations', operations);
-api('post', '/housekeeping', (connection, req) => createTask(connection, req.body), 201);
-api('patch', '/housekeeping/:id', (connection, req) => updateTask(connection, positiveId(req.params.id), req.body));
 api('get', '/staff', listStaff);
 api('post', '/staff', (connection, req) => createStaff(connection, req.body), 201);
 api('patch', '/staff/:id', (connection, req) => updateStaff(connection, positiveId(req.params.id), req.body));

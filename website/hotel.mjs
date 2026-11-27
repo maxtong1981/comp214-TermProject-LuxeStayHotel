@@ -79,22 +79,8 @@ export async function operations(connection) {
     SELECT room_id AS id, room_number AS room, room_type AS room_type, room_capacity AS capacity,
            operational_status AS status, room_readiness AS readiness
     FROM hms_rooms ORDER BY room_number`, {}, 0);
-  const housekeeping = await select(connection, `
-    SELECT h.housekeeping_id AS id, r.room_number AS room, s.employee_name AS staff,
-           h.assigned_staff_reference AS staff_id,
-           TO_CHAR(h.cleaning_schedule, 'YYYY-MM-DD HH24:MI') AS schedule,
-           TO_CHAR(h.completion_timestamp, 'YYYY-MM-DD HH24:MI:SS') AS completed_at,
-           h.shift_assignment AS shift, h.cleaning_status AS cleaning, h.inspection_status AS inspection,
-           h.employee_attendance AS attendance, h.task_priority AS priority
-    FROM hms_housekeeping_attendance h
-    JOIN hms_rooms r ON r.room_id = h.room_reference
-    LEFT JOIN hms_staff s ON s.staff_id = h.assigned_staff_reference
-    ORDER BY h.cleaning_schedule DESC, h.housekeeping_id DESC`, {}, 0);
   const audit = await select(connection, auditColumns + ' ORDER BY audit_id DESC FETCH FIRST 25 ROWS ONLY');
-  const staff = await select(connection, `
-    SELECT staff_id AS id, employee_name AS name, job_role AS role, employment_status AS status
-    FROM hms_staff ORDER BY employee_name, staff_id`, {}, 0);
-  return { rooms, housekeeping, staff, audit };
+  return { rooms, audit };
 }
 
 export async function saveRoomStatus(connection, id, status) {

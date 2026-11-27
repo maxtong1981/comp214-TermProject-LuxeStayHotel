@@ -44,6 +44,7 @@ button { border-radius: 8px; font-weight: 650; }
 .secondary:hover { background: #eaf3ed; }
 #content { display: grid; gap: 20px; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.metrics:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
 .metric { background: #e5eee7; border: 1px solid #d5e4d9; padding: 14px 19px; border-radius: 10px; }
 .metric dt { color: #375449; font-size: .875rem; font-weight: 600; }
 .metric dd { font: 500 2.15rem/1.25 Georgia, serif; font-variant-numeric: tabular-nums; }

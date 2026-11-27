@@ -14,7 +14,7 @@ title.textContent = pageTitle;
 description.textContent = staffPage
   ? 'Manage employee records, roles, and reporting assignments.'
   : operationsPage
-  ? 'Track room readiness, housekeeping shifts, and audit activity.'
+  ? 'Track room readiness, update room status, and review audit activity.'
   : 'Review guest stays, room assignments, and payment history.';
 document.querySelector(staffPage ? '#staff-link' : operationsPage ? '#operations-link' : '#bookings-link')
   .setAttribute('aria-current', 'page');
@@ -323,11 +323,10 @@ function renderStay(container, row, data, refresh, confirmation) {
   container.append(controls, feedback);
 }
 
-function renderOperations({ rooms, housekeeping, staff, audit }) {
+function renderOperations({ rooms, audit }) {
   content.append(metrics([
     ['Rooms', rooms.length],
-    ['Ready rooms', rooms.filter(room => room.READINESS === 'Ready').length],
-    ['Open cleaning tasks', housekeeping.filter(task => task.CLEANING !== 'Completed').length]
+    ['Ready rooms', rooms.filter(room => room.READINESS === 'Ready').length]
   ]));
   const workspace = element('div', undefined, 'workspace');
   const inventory = panel('Room inventory');
@@ -410,89 +409,7 @@ function renderOperations({ rooms, housekeeping, staff, audit }) {
     actions.append(room.field, countAction, saveAction);
   } else actions.append(element('p', 'No rooms are available.', 'empty'));
   workspace.append(inventory, actions);
-  content.append(workspace);
-
-  const tasks = panel('Housekeeping & attendance');
-  const tools = element('div', undefined, 'directory-tools');
-  const add = button('New task', () => housekeepingEditor(rooms, staff), 'primary');
-  add.disabled = !rooms.length;
-  tools.append(add);
-  tasks.append(tools, table(housekeeping, [
-    ['Room', 'ROOM'], ['Assigned staff', 'STAFF'], ['Scheduled', 'SCHEDULE'], ['Shift', 'SHIFT'],
-    ['Cleaning', 'CLEANING', status], ['Inspection', 'INSPECTION', status],
-    ['Completed at', 'COMPLETED_AT'], ['Attendance', 'ATTENDANCE', status], ['Priority', 'PRIORITY', status],
-    ['Actions', 'ID', (id, task) => {
-      const edit = button('Edit', () => housekeepingEditor(rooms, staff, task));
-      edit.setAttribute('aria-label', 'Edit task #' + id + ' for room ' + task.ROOM);
-      return edit;
-    }]
-  ], 'Housekeeping and attendance'));
-  content.append(tasks, log);
-}
-
-
-function housekeepingEditor(rooms, staff, task) {
-  recordModal(task ? 'Edit housekeeping task' : 'New housekeeping task', task ? 'Save changes' : 'Create task',
-    async values => {
-      const payload = {
-        staffId: values.get('staffId') ? Number(values.get('staffId')) : null,
-        schedule: values.get('schedule'),
-        priority: values.get('priority'),
-        shift: values.get('shift') || null
-      };
-      if (task) {
-        payload.cleaning = values.get('cleaning');
-        payload.expectedCleaning = task.CLEANING;
-        payload.inspection = payload.cleaning === 'Completed' ? values.get('inspection') || null : task.INSPECTION;
-        await api('/housekeeping/' + task.ID, payload, 'PATCH');
-        return 'Housekeeping task updated.';
-      }
-      payload.roomId = Number(values.get('roomId'));
-      await api('/housekeeping', payload);
-      return 'Housekeeping task created.';
-    }, form => {
-      const fields = element('div', undefined, 'editor-fields');
-      const pick = (label, key, options, value) => {
-        const control = selectField(label, options, value);
-        control.select.name = key;
-        fields.append(control.field);
-        return control.select;
-      };
-      const choices = values => values.map(value => [value, value]);
-      if (task) form.append(element('p', 'Room ' + task.ROOM + (task.COMPLETED_AT ? ' · Completed ' + task.COMPLETED_AT : '')));
-      else {
-        const room = pick('Room', 'roomId', [['', 'Choose a room'], ...rooms.map(row => [row.ID, row.ROOM + ' · ' + row.ROOM_TYPE])]);
-        room.required = true;
-      }
-      const employees = staff.filter(row => row.STATUS === 'Active' || row.ID === task?.STAFF_ID);
-      pick('Assigned employee', 'staffId', [['', 'Unassigned'], ...employees.map(row =>
-        [row.ID, row.NAME + ' · ' + (row.STATUS === 'Inactive' ? 'Inactive' : row.ROLE)]
-      )], task?.STAFF_ID);
-      const schedule = element('input');
-      schedule.type = 'datetime-local';
-      schedule.name = 'schedule';
-      schedule.required = true;
-      schedule.value = task?.SCHEDULE.replace(' ', 'T') ?? '';
-      const dateField = element('label', undefined, 'field');
-      dateField.append(element('span', 'Scheduled time (Toronto)'), schedule);
-      fields.append(dateField);
-      pick('Priority', 'priority', choices(['Normal', 'High', 'Urgent']), task?.PRIORITY);
-      pick('Shift', 'shift', [['', 'No shift'], ...choices(['Morning', 'Evening', 'Night'])], task?.SHIFT);
-      if (task) {
-        const next = { 'Pending': 'In Progress', 'In Progress': 'Completed' }[task.CLEANING];
-        const cleaning = pick('Cleaning status', 'cleaning', choices(next ? [task.CLEANING, next] : [task.CLEANING]));
-        const inspection = pick('Inspection result', 'inspection', [['', 'Not recorded'], ...choices(['Pending', 'Passed', 'Failed'])], task.INSPECTION ?? '');
-        const help = element('p', 'Record an inspection result when cleaning is completed.', 'editor-help full');
-        fields.append(help);
-        function setInspectionAvailability() {
-          inspection.disabled = cleaning.value !== 'Completed';
-          help.hidden = !inspection.disabled;
-        }
-        cleaning.addEventListener('change', setInspectionAvailability);
-        setInspectionAvailability();
-      }
-      form.append(fields);
-    });
+  content.append(workspace, log);
 }
 
 function auditTable(rows) {
