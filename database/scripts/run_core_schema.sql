@@ -4,7 +4,7 @@ Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: run_core_schema.sql
 Scope: Rebuild the ten-table core schema from sample data.
 Run this file with @ from SQL Developer Run Script (F5).
-Use a test schema. Each run deletes existing data in the ten core tables.
+Use a test schema. Each run deletes data in the ten core tables and the retired attendance table if present.
 */
 
 SET SERVEROUTPUT ON
@@ -12,15 +12,16 @@ WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
 
 SELECT USER AS connected_as, SYSDATE AS run_on FROM dual;
 
--- 0. Remove existing core tables in child-first order, then reset the sequence.
-PROMPT Rebuilding the 10 core LuxeStay tables. Their existing data will be deleted.
+-- 0. Remove existing tables in child-first order, then reset the sequence.
+PROMPT Rebuilding the 10 core LuxeStay tables. Existing core and retired attendance data will be deleted.
 
 DECLARE
-    v_core_tables CONSTANT SYS.ODCIVARCHAR2LIST := SYS.ODCIVARCHAR2LIST(
+    v_reset_tables CONSTANT SYS.ODCIVARCHAR2LIST := SYS.ODCIVARCHAR2LIST(
         'HMS_AUDIT_LOGS',
-        'HMS_HOUSEKEEPING_ATTENDANCE',
+        'HMS_HOUSEKEEPING_ATTENDANCE', -- Retired table from earlier builds.
         'HMS_STAFF',
         'HMS_PAYMENTS',
+        'HMS_HOTEL_CHARGES',
         'HMS_SEASONAL_PRICING',
         'HMS_ROOM_ALLOCATIONS',
         'HMS_RESERVATIONS',
@@ -45,10 +46,10 @@ BEGIN
           ON parent_key.constraint_name = fk.r_constraint_name
         WHERE fk.constraint_type = 'R'
           AND fk.r_owner = USER
-          AND parent_key.table_name IN (SELECT column_value FROM TABLE(v_core_tables))
+          AND parent_key.table_name IN (SELECT column_value FROM TABLE(v_reset_tables))
           AND (
               fk.owner <> USER
-              OR fk.table_name NOT IN (SELECT column_value FROM TABLE(v_core_tables))
+              OR fk.table_name NOT IN (SELECT column_value FROM TABLE(v_reset_tables))
           )
     ) LOOP
         RAISE_APPLICATION_ERROR(-20201,
@@ -56,9 +57,9 @@ BEGIN
             dependency.table_name || ' references ' || dependency.parent_table || '.');
     END LOOP;
 
-    FOR i IN 1 .. v_core_tables.COUNT LOOP
+    FOR i IN 1 .. v_reset_tables.COUNT LOOP
         BEGIN
-            EXECUTE IMMEDIATE 'DROP TABLE ' || v_core_tables(i);
+            EXECUTE IMMEDIATE 'DROP TABLE ' || v_reset_tables(i);
         EXCEPTION
             WHEN e_missing_table THEN
                 NULL;
@@ -80,16 +81,17 @@ END;
 @@02_guests.sql
 @@03_reservations.sql
 @@04_room_allocations.sql
+@@05_hotel_charges.sql
 @@06_seasonal_pricing.sql
 @@07_payments.sql
 @@08_staff.sql
-@@09_housekeeping_attendance.sql
 @@10_audit_logs.sql
 
 -- 2. Sequence, indexes, and sample data
 @@11_sequences.sql
 @@12_indexes.sql
 @@12a_sample_data.sql
+@@12b_hotel_charges_data.sql
 
 -- 3. PL/SQL and triggers
 @@13_functions.sql

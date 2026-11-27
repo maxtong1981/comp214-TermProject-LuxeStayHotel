@@ -2,7 +2,7 @@
 
 This repository contains the database design, SQL scripts, website source code, and supporting documents for our four-person group project.
 
-LuxeStay is a hotel reservation and workforce management system covering room inventory, seasonal pricing, guest loyalty, reservations, employee management, attendance and POS billing.
+LuxeStay is a hotel reservation and workforce management system covering room inventory, seasonal pricing, guest loyalty, reservations, employee management and POS billing.
 
 **Group-document snapshot:** `小组作业-20261126.pdf` (2026-11-26). See the [ER diagram](database/design/er-diagram.md) and [execution evidence index](docs/evidence/README.md).
 
@@ -11,27 +11,26 @@ LuxeStay is a hotel reservation and workforce management system covering room in
 | # | Deliverable | Filename pattern | Status |
 |---|---|---|---|
 | 1 | Schema and objects script | `GroupName_ProjectName_TermProject_Schema.sql` | |
-| 2 | Demonstration script | `GroupName_ProjectName_TermProject_Demo.sql` | |
+| 2 | Demonstration script | `GroupName_ProjectName_TermProject_Demo.sql` | [Demo script](database/scripts/demo_core_schema.sql) |
 | 3 | Project document (Word or PDF) | `GroupName_ProjectName_TermProject_Report.docx` | |
 | 4 | Front-end source code, zipped (for the bonus) | `GroupName_ProjectName_TermProject_FrontEnd.zip` | |
 
 ## Table Inventory — Design, Script, Demo, Owner
 
-The repository has 11 table scripts, including the new room type reference table. Select at most 10 tables for the final schema. "Not created" means the artefact is absent from the repository.
+The final schema contains the ten tables below, including room types and hotel charges.
 
 | No. | Database table | Design | Create script | Demo script | Owner |
 |---|---|---|---|---|---|
-| 0 | `hms_room_types` | [00_room_types.md](database/design/00_room_types.md) | [00_room_types.sql](database/scripts/00_room_types.sql) | Not created | TBD |
-| 1 | `hms_rooms` | [01_rooms.md](database/design/01_rooms.md) | [01_rooms.sql](database/scripts/01_rooms.sql) | Not created | Malachi |
-| 2 | `hms_guests` | [02_guests.md](database/design/02_guests.md) | [02_guests.sql](database/scripts/02_guests.sql) | Not created | Malachi |
-| 3 | `hms_reservations` | [03_reservations.md](database/design/03_reservations.md) | [03_reservations.sql](database/scripts/03_reservations.sql) | Not created | Malachi |
-| 4 | `hms_room_allocations` | [04_room_allocations.md](database/design/04_room_allocations.md) | [04_room_allocations.sql](database/scripts/04_room_allocations.sql) | Not created | Wei |
-| 5 | `hms_hotel_charges` | [05_hotel_charges.md](database/design/05_hotel_charges.md) | [05_hotel_charges.sql](database/scripts/05_hotel_charges.sql) | Not created | Wei |
-| 6 | `hms_seasonal_pricing` | [06_seasonal_pricing.md](database/design/06_seasonal_pricing.md) | [06_seasonal_pricing.sql](database/scripts/06_seasonal_pricing.sql) | Not created | Nevan |
-| 7 | `hms_payments` | [07_payments.md](database/design/07_payments.md) | [07_payments.sql](database/scripts/07_payments.sql) | Not created | Nevan |
-| 8 | `hms_staff` | [08_staff.md](database/design/08_staff.md) | [08_staff.sql](database/scripts/08_staff.sql) | Not created | Jazeel |
-| 9 | `hms_housekeeping_attendance` | [09_housekeeping_attendance.md](database/design/09_housekeeping_attendance.md) | [09_housekeeping_attendance.sql](database/scripts/09_housekeeping_attendance.sql) | Not created | Jazeel |
-| 10 | `hms_audit_logs` | [10_audit_logs.md](database/design/10_audit_logs.md) | [10_audit_logs.sql](database/scripts/10_audit_logs.sql) | Not created | Jazeel |
+| 0 | `hms_room_types` | [00_room_types.md](database/design/00_room_types.md) | [00_room_types.sql](database/scripts/00_room_types.sql) | [01A](database/scripts/demo_core_schema.sql) | TBD |
+| 1 | `hms_rooms` | [01_rooms.md](database/design/01_rooms.md) | [01_rooms.sql](database/scripts/01_rooms.sql) | [01B](database/scripts/demo_core_schema.sql) | Malachi |
+| 2 | `hms_guests` | [02_guests.md](database/design/02_guests.md) | [02_guests.sql](database/scripts/02_guests.sql) | [01C](database/scripts/demo_core_schema.sql) | Malachi |
+| 3 | `hms_reservations` | [03_reservations.md](database/design/03_reservations.md) | [03_reservations.sql](database/scripts/03_reservations.sql) | [01D](database/scripts/demo_core_schema.sql) | Malachi |
+| 4 | `hms_room_allocations` | [04_room_allocations.md](database/design/04_room_allocations.md) | [04_room_allocations.sql](database/scripts/04_room_allocations.sql) | [01E](database/scripts/demo_core_schema.sql) | Wei |
+| 5 | `hms_hotel_charges` | [05_hotel_charges.md](database/design/05_hotel_charges.md) | [05_hotel_charges.sql](database/scripts/05_hotel_charges.sql) | [01F](database/scripts/demo_core_schema.sql) | Wei |
+| 6 | `hms_seasonal_pricing` | [06_seasonal_pricing.md](database/design/06_seasonal_pricing.md) | [06_seasonal_pricing.sql](database/scripts/06_seasonal_pricing.sql) | [01G](database/scripts/demo_core_schema.sql) | Nevan |
+| 7 | `hms_payments` | [07_payments.md](database/design/07_payments.md) | [07_payments.sql](database/scripts/07_payments.sql) | [01H](database/scripts/demo_core_schema.sql) | Nevan |
+| 8 | `hms_staff` | [08_staff.md](database/design/08_staff.md) | [08_staff.sql](database/scripts/08_staff.sql) | [01I](database/scripts/demo_core_schema.sql) | Jazeel |
+| 10 | `hms_audit_logs` | [09_audit_logs.md](database/design/09_audit_logs.md) | [10_audit_logs.sql](database/scripts/10_audit_logs.sql) | [05A-05D](database/scripts/demo_core_schema.sql) | Jazeel |
 
 
 ## Programming Units — Ownership and Status
@@ -56,10 +55,10 @@ Covers brief sections 4.2-4.7 (10 of the project's 15 marks). Row order follows 
 Run the selected table scripts first, starting with the room type reference table. The fictional sample data assumes a clean schema.
 
 1. [Sequences](database/scripts/11_sequences.sql) and [indexes](database/scripts/12_indexes.sql).
-2. [Core sample data](database/scripts/12a_sample_data.sql) and, if the final schema includes hotel charges, [hotel charges data](database/scripts/12b_hotel_charges_data.sql).
+2. [Core sample data](database/scripts/12a_sample_data.sql) then [hotel charges data](database/scripts/12b_hotel_charges_data.sql).
 3. [Functions](database/scripts/13_functions.sql), [procedures](database/scripts/14_procedures.sql), [package](database/scripts/15_package.sql), then [triggers](database/scripts/16_triggers.sql).
 
-The core script inserts 14 payments and 10 rows in each of the other seven business tables. The room type script supplies five reference rows, and the optional charges script supplies 10 charges. Room DML generates audit rows after trigger installation.
+The sample scripts insert 14 payments and 10 rows in each of the other seven business tables, including hotel charges. The room type script supplies five reference rows. Room DML generates audit rows after trigger installation.
 
 | Object | Behavior |
 |---|---|
@@ -72,7 +71,7 @@ The core script inserts 14 payments and 10 rows in each of the other seven busin
 | `hms_assign_payment_ref` | Assigns a sequence-generated reference to a completed payment with no reference. The final payment for guest `DEMO-CAN-442` is a success case. Pending payments and payments with existing references are rejected. The caller controls commit or rollback. |
 | `hms_operations` | Exposes both procedures and both functions. Its private ID validation uses the public `c_min_id` constant. An invalid ID raises `ORA-20110`. |
 
-[run_core_schema.sql](database/scripts/run_core_schema.sql) rebuilds the core schema. Each run drops the ten core tables and resets the payment reference sequence before creating objects and loading sample data. Run it only against the test schema whose core data you intend to reset. The runner stops before cleanup when it finds a foreign key from an out-of-scope table, such as the optional hotel charges table. Oracle verification, evidence screenshots and the final submission files remain pending.
+[run_core_schema.sql](database/scripts/run_core_schema.sql) rebuilds the core schema. Each run drops the ten core tables and resets the payment reference sequence before creating objects and loading sample data. It also drops the retired `hms_housekeeping_attendance` table if it exists from an earlier run. Run it only against the test schema whose data you intend to reset. The runner stops before cleanup when it finds a foreign key from a table outside the reset scope. Oracle verification, evidence screenshots and the final submission files remain pending.
 
 ### Updating an earlier trial schema
 
@@ -112,7 +111,7 @@ Agreed by the table owners. Recorded here first, then applied to the SQL in `dat
 
 ### Consequences to plan for
 
-- The core runner creates and loads `hms_room_types` before its dependent tables. It runs 10 tables by skipping hotel charges.
+- The core runner creates and loads `hms_room_types` before its dependent tables. The final schema keeps `hms_hotel_charges` and retires `hms_housekeeping_attendance`.
 - Create the two maintained triggers after their tables. Each submitted trigger requires before, firing DML and after screenshots.
 - On an existing schema created before this change, run `ALTER TABLE hms_rooms ADD (allocation_revision NUMBER DEFAULT 0 NOT NULL);` once before installing the triggers.
 - **D6 breaks cross-references.** Any ER diagram, table description, or demonstration script that mentions `allocation_validation_status` has to be updated in the same pass.
@@ -157,6 +156,8 @@ Agreed by the table owners. Recorded here first, then applied to the SQL in `dat
 - Verify that the setup scripts work on a clean schema and can be run again.
 
 ### Execution Evidence
+
+Run the [Demo script](database/scripts/demo_core_schema.sql) after rebuilding the core schema. See the [capture guide](docs/evidence/README.md#capturing-final-oracle-evidence) for the section order and expected results.
 
 - Store screenshots and their matching text output together in `docs/evidence/`.
 - Use descriptive filenames, such as `procedure-name_success.png` and `procedure-name_success.txt`.

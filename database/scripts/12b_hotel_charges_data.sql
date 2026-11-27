@@ -2,7 +2,7 @@
 Group: TBD (confirm the registered group name)
 Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 12b_hotel_charges_data.sql
-Scope: Optional data when hotel charges remain in scope. Run after 12a_sample_data.sql.
+Scope: Sample hotel charges. Run after 12a_sample_data.sql loads reservations.
 */
 
 INSERT INTO hms_hotel_charges (
