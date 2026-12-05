@@ -4,7 +4,8 @@ Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 14_procedures.sql
 Scope: Reservation payment history and payment reference assignment.
 */
-
+DROP PROCEDURE hms_list_res_payments;
+DROP PROCEDURE hms_assign_payment_ref;
 CREATE OR REPLACE PROCEDURE hms_list_res_payments (
     p_reservation_id IN hms_reservations.reservation_id%TYPE,
     p_payment_count OUT NUMBER
