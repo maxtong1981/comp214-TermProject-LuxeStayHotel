@@ -10,7 +10,7 @@ Provenance: Field names, purposes, and status examples come from the PDF. Data t
 Prerequisites: hms_reservations, hms_rooms
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
-
+DROP TABLE hms_room_allocations CASCADE CONSTRAINTS;
 CREATE TABLE hms_room_allocations (
     allocation_id                      NUMBER           GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     reservation_reference              NUMBER           NOT NULL REFERENCES hms_reservations(reservation_id),
