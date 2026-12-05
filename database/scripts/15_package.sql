@@ -4,7 +4,8 @@ Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 15_package.sql
 Scope: Public API for allocation counts, payment history and payment references.
 */
-
+DROP PACKAGE BODY hms_operations;
+DROP PACKAGE hms_operations;
 CREATE OR REPLACE PACKAGE hms_operations AS
     c_min_id CONSTANT PLS_INTEGER := 1;
 
