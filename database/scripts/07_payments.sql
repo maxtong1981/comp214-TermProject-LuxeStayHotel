@@ -10,7 +10,7 @@ Provenance: The existing DDL matches the PDF apart from whitespace introduced by
 Prerequisites: hms_reservations
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
-DROP TABLE hms_seasonal_pricing CASCADE CONSTRAINTS;
+DROP TABLE hms_payments CASCADE CONSTRAINTS;
 CREATE TABLE hms_payments (
     payment_id                         NUMBER           GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     reservation_reference              NUMBER           NOT NULL REFERENCES hms_reservations(reservation_id),
