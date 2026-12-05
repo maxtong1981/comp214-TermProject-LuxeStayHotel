@@ -4,7 +4,8 @@ Members: Malachi, Nevan, Jazeel, Wei (confirm full names and student IDs)
 File: 16_triggers.sql
 Prerequisites: hms_rooms (including allocation_revision), hms_room_allocations, hms_audit_logs
 */
-
+DROP TRIGGER trg_hms_rooms_audit;
+DROP TRIGGER trg_hms_allocation_no_overlap;
 CREATE OR REPLACE TRIGGER trg_hms_rooms_audit
 AFTER INSERT OR UPDATE OF room_number, room_type, baseline_daily_rate,
     operational_status, room_capacity, amenities, room_readiness,
