@@ -10,7 +10,7 @@ Provenance: Field names, purposes, and status examples come from the PDF. Data t
 Prerequisites: None outside this table
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
-DROP TABLE hms_staff CASCADE CONSTRAINTS;
+--DROP TABLE hms_staff CASCADE CONSTRAINTS;
 CREATE TABLE hms_staff (
     staff_id                           NUMBER           GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     employee_name                      VARCHAR2(150)    NOT NULL,

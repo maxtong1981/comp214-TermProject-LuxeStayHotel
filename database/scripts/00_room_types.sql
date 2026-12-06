@@ -7,7 +7,7 @@ Status: Referenced by hms_rooms and hms_seasonal_pricing.
 Prerequisites: None
 Scope: Table definition and reference data.
 */
-DROP TABLE hms_room_types CASCADE CONSTRAINTS;
+--DROP TABLE hms_room_types CASCADE CONSTRAINTS;
 CREATE TABLE hms_room_types (
     room_type_id   NUMBER(5)    CONSTRAINT pk_hms_room_types PRIMARY KEY,
     room_type_name VARCHAR2(50) NOT NULL,

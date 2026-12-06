@@ -10,7 +10,7 @@ Provenance: The linked CREATE TABLE statement is extracted without changing its 
 Prerequisites: None outside this table
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
-DROP TABLE hms_guests CASCADE CONSTRAINTS;
+--DROP TABLE hms_guests CASCADE CONSTRAINTS;
 CREATE TABLE hms_guests ( 
     guest_id             NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
     profile_names        VARCHAR2(150) NOT NULL, 

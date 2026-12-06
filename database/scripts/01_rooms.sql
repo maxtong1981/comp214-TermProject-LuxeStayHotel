@@ -10,7 +10,7 @@ Provenance: Room fields come from the group PDF. The maintained DDL adds a room-
 Prerequisites: hms_room_types
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
-DROP TABLE hms_rooms CASCADE CONSTRAINTS;
+--DROP TABLE hms_rooms CASCADE CONSTRAINTS;
 CREATE TABLE hms_rooms ( 
     room_id               NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, 
     room_number           VARCHAR2(20) NOT NULL UNIQUE, 

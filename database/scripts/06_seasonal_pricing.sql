@@ -10,7 +10,7 @@ Provenance: The maintained DDL adds a room-type foreign key to the group PDF def
 Prerequisites: hms_room_types
 Scope: table DDL only; no data, cleanup, triggers, or execution proof.
 */
-DROP TABLE hms_seasonal_pricing CASCADE CONSTRAINTS;
+--DROP TABLE hms_seasonal_pricing CASCADE CONSTRAINTS;
 CREATE TABLE hms_seasonal_pricing (
     pricing_id                         NUMBER           GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     room_type_reference                VARCHAR2(50)     NOT NULL,
